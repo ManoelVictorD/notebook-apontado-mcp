@@ -28,7 +28,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import re, sys
-          padrao = re.compile(r"https://[a-z0-9]+\.canarytokens\.com/")
+          padrao = re.compile(r"https://([a-z0-9-]+\.)?canarytokens\.com/")
           readme = padrao.findall(open("README.md", encoding="utf-8").read())
           threat = padrao.findall(open("THREAT-MODEL.md", encoding="utf-8").read())
           if not readme or readme != threat:
