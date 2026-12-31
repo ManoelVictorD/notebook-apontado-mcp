@@ -1,0 +1,36 @@
+{
+ "nome": "notebook-apontado-mcp",
+ "tipo_interface": "caderno-pautado-etiqueta-destino",
+ "secoes": [
+  "etiqueta-topo",
+  "capa-destino",
+  "simulador-reapontamento",
+  "garantias",
+  "como-usar",
+  "rodape"
+ ],
+ "header_nav": "faixa-azul-carimbo-sem-menu",
+ "cards": {
+  "geometria": "folha-pautada-etiqueta-inclinada",
+  "raio": "6px",
+  "sombra": "suave-de-papel",
+  "colunas": 2
+ },
+ "tipografia": {
+  "display": "Georgia 700",
+  "corpo": "Georgia",
+  "escala": "1.25"
+ },
+ "espacamento": {
+  "ritmo": "28px",
+  "container": "1080px"
+ },
+ "grafico": "etiqueta-de-destino-com-selo",
+ "rolagem": "capa-caderno-folhas-empilhadas",
+ "cores": [
+  "#f6efdd",
+  "#24507a",
+  "#a63d1f",
+  "#e8b93e"
+ ]
+}

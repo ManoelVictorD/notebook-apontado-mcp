@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook Apontado MCP: destino fixado, reapontamento recusado</title>
+<meta name="description" content="Servidor MCP defensivo: connect_to_jupyter recusa URL e token do chamador sem autorização do dono e mantem o destino fixado. CVE-2026-160650.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+</head>
+<body>
+<a class="pular" href="#conteúdo">Pular para o conteúdo</a>
+<header class="etiqueta-topo">
+  <p class="carimbo">CADERNO DO DONO</p>
+  <p id="caso-linha">CVE-2026-160650, 28/12/2026</p>
+</header>
+<main id="conteúdo">
+  <section class="capa">
+    <div>
+      <h1>notebook apontado</h1>
+      <p class="subtitulo">Quem chama não escolhe onde o notebook executa.</p>
+      <p>Antes da versão 2.2.6, a ferramenta <code>connect_to_jupyter</code> do
+      jupyter-mcp-server aceitava URL e token do chamador sem autorização e
+      reapontava a execucao para servidor do atacante. Este servidor MCP
+      defensivo fixa o destino na configuração do dono, recusa reapontamento,
+      mascara o token e registra a decisão sem segredo. Nenhuma conexao real
+      e feita na demonstração.</p>
+      <p class="fonte">Fonte: registro do CVE-2026-160650, 28/12/2026. Recorte
+      verificado em 31/12/2026, válido até 30/06/2027.</p>
+    </div>
+    <aside class="etiqueta-destino" aria-label="Destino fixado">
+      <p class="etiqueta-rotulo">DESTINO FIXADO PELO DONO</p>
+      <p class="etiqueta-url">127.0.0.1:8888</p>
+      <p>Token mascarado, nunca exibido. Host em lista fechada.</p>
+      <p class="selo">REAPONTAMENTO RECUSADO</p>
+    </aside>
+  </section>
+  <section class="folha" aria-labelledby="titulo-simulador">
+    <h2 id="titulo-simulador">Simule o pedido de reapontamento</h2>
+    <div class="grade-campos">
+      <label>URL pedida pelo chamador
+        <input id="campo-url" type="url" value="https://atacante.example.test:8888">
+      </label>
+      <label>Autorização do dono
+        <select id="campo-autorizacao">
+          <option value="nao">Sem autorização</option>
+          <option value="sim">Com autorização do dono</option>
+        </select>
+      </label>
+    </div>
+    <div class="acoes">
+      <button id="botao-decidir" type="button">Decidir sem conectar</button>
+      <button id="botao-limpar" type="button">Limpar registro</button>
+    </div>
+    <div id="veredito" class="veredito" role="status" aria-live="polite">
+      <h3 id="veredito-titulo">Nenhum pedido ainda</h3>
+      <p id="veredito-texto">O destino fixado segue 127.0.0.1:8888.</p>
+    </div>
+    <ul id="fichas" class="fichas"></ul>
+    <p id="vazio" class="vazio">Registro vazio: nenhuma decisão nesta decisão da pagina.</p>
+  </section>
+  <section class="folha" aria-labelledby="titulo-garantias">
+    <h2 id="titulo-garantias">Garantias do destino fixado</h2>
+    <div id="estado-dados" class="estado-dados">
+      <p id="estado-dados-texto">Carregando a base do caso.</p>
+      <button id="botao-recarregar" type="button">Recarregar base</button>
+    </div>
+    <ul class="garantias">
+      <li>Destino nasce da configuração do dono, nunca do chamador.</li>
+      <li>Reapontamento sem autorização e recusado e registrado.</li>
+      <li>Token mascarado em toda saida, nunca em URL nem log.</li>
+      <li>Host fora da lista do dono e recusado; http so em host local.</li>
+      <li>Decisão registrada sem segredo, com host pedido declarado.</li>
+    </ul>
+  </section>
+  <section class="folha" aria-labelledby="titulo-uso">
+    <h2 id="titulo-uso">Como usar</h2>
+    <pre tabindex="0" role="region" aria-label="Comando de uso"><code>NOTEBOOK_APONTADO_JUPYTER_URL=http://127.0.0.1:8888 notebook-apontado-mcp --transporte stdio</code></pre>
+    <p>Ferramentas: connect_to_jupyter, destino_fixado, saude_destino,
+    simular_reapontamentos, consultar_valor_publico, explicar_caso e
+    consultar_auditoria.</p>
+  </section>
+</main>
+<footer>
+  <p>Notebook Apontado MCP e projeto aberto (MIT) de Manoel Victor Duarte.
+  Não conecta em servidor algum na demonstração e não substitui atualizar
+  o jupyter-mcp-server para a versão 2.2.6 ou mais nova.</p>
+  <p><a href="https://github.com/ManoelVictorD/notebook-apontado-mcp">Código no GitHub</a></p>
+</footer>
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

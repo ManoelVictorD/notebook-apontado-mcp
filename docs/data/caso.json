@@ -1,0 +1,46 @@
+{
+  "cve": {
+    "correcao_registrada": "destino fixado pela configuracao do dono e reapontamento so com autorizacao",
+    "data_registro": "2026-12-28",
+    "id": "CVE-2026-160650",
+    "produto": "jupyter-mcp-server, ferramenta connect_to_jupyter",
+    "resumo": "Antes da versao 2.2.6, connect_to_jupyter aceitava URL e token do chamador sem autorizacao e reapontava a execucao do notebook para servidor do atacante.",
+    "severidade": null,
+    "versao_corrigida": "2.2.6",
+    "versoes_afetadas": "antes de 2.2.6"
+  },
+  "fonte": {
+    "data": "2026-12-28",
+    "nome": "Registro do CVE-2026-160650",
+    "tipo": "registro-aprovado"
+  },
+  "gerado_em": "2026-12-31",
+  "invariante": "nenhum fato alem do registrado; severidade nao publicada fica null e declarada",
+  "validade_ate": "2027-06-30",
+  "valores_publicos": {
+    "checklist_destino": [
+      "Destino nasce da configuracao do dono, nunca do chamador",
+      "Reapontamento sem autorizacao do dono e recusado e registrado",
+      "Token mascarado em toda saida, nunca em URL nem log",
+      "Host fora da lista do dono e recusado",
+      "http so em host local; fora dele, https",
+      "Decisao registrada sem segredo"
+    ],
+    "destino": {
+      "hosts_permitidos": [
+        "127.0.0.1",
+        "localhost",
+        "::1"
+      ],
+      "token": "mascarado, nunca exibido",
+      "url_padrao": "http://127.0.0.1:8888"
+    },
+    "recusas": [
+      "URL do chamador diferente do destino fixado sem autorizacao do dono",
+      "token do chamador que nao confere",
+      "host fora da lista do dono",
+      "credencial ou token embutido na URL"
+    ]
+  },
+  "versao": "2026.12.31"
+}
