@@ -34,8 +34,8 @@ def main() -> int:
                     lambda req, n=nome: problemas.append(f"{n} requestfailed: {req.url}"),
                 )
                 pagina.goto(f"http://127.0.0.1:{porta}/", wait_until="networkidle")
-                pagina.click("#botao-abrir")
-                pagina.click("#botao-avancar")
+                pagina.click("#botao-decidir")
+                pagina.click("#botao-limpar")
                 pagina.close()
             navegador.close()
     finally:

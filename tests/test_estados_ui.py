@@ -8,8 +8,7 @@ JS = (RAIZ / "docs" / "app.js").read_text(encoding="utf-8")
 
 
 def test_controles_do_simulador():
-    for trecho in ["campo-url", "campo-autorizacao", "botao-decidir",
-                   "botao-limpar", "veredito", "fichas"]:
+    for trecho in ["campo-url", "campo-autorizacao", "botao-decidir", "botao-limpar", "veredito", "fichas"]:
         assert trecho in HTML
     assert "Reapontamento recusado" in JS
     assert "127.0.0.1:8888" in JS

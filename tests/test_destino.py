@@ -1,7 +1,10 @@
 import pytest
 
 from notebook_apontado_mcp.destino import (
-    DestinoFixado, GovernadorDestino, mascarar_token, simular_reapontamentos,
+    DestinoFixado,
+    GovernadorDestino,
+    mascarar_token,
+    simular_reapontamentos,
     validar_url_destino,
 )
 
@@ -10,8 +13,7 @@ HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
 def test_reapontamento_sem_autorizacao_recusado():
     g = GovernadorDestino()
-    d = g.decidir(url_chamador="https://atacante.example.test:8888",
-                  token_chamador="token-do-atacante")
+    d = g.decidir(url_chamador="https://atacante.example.test:8888", token_chamador="token-do-atacante")
     assert d["permitido"] is False
     assert "reapontamento recusado" in d["motivo"]
     assert d["destino"]["url"] == "http://127.0.0.1:8888"
@@ -29,15 +31,13 @@ def test_pedido_igual_ao_destino():
 
 
 def test_autorizado_fora_da_lista_recusado():
-    d = GovernadorDestino().decidir(
-        url_chamador="https://fora.example.test:8888", autorizacao_dono=True)
+    d = GovernadorDestino().decidir(url_chamador="https://fora.example.test:8888", autorizacao_dono=True)
     assert d["permitido"] is False
     assert "fora da politica" in d["motivo"]
 
 
 def test_autorizado_na_lista_permitido():
-    d = GovernadorDestino().decidir(
-        url_chamador="http://localhost:9999", autorizacao_dono=True)
+    d = GovernadorDestino().decidir(url_chamador="http://localhost:9999", autorizacao_dono=True)
     assert d["permitido"] is True
 
 

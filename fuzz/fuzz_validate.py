@@ -20,6 +20,7 @@ def testar_entrada(dados: bytes) -> None:
 
 def main() -> int:
     import random
+
     rng = random.Random(20261231)
     for _ in range(3000):
         tamanho = rng.randrange(0, 200)

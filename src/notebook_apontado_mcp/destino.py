@@ -83,11 +83,13 @@ class RegistroDecisoes:
             self.aceites += 1
         else:
             self.recusas += 1
-        self.eventos.append({
-            "permitido": permitido,
-            "motivo": motivo,
-            "host_pedido": host_pedido or "nao declarado",
-        })
+        self.eventos.append(
+            {
+                "permitido": permitido,
+                "motivo": motivo,
+                "host_pedido": host_pedido or "nao declarado",
+            }
+        )
         del self.eventos[:-200]
 
     def ultimos(self, limite: int = 20) -> list[dict[str, object]]:
@@ -118,12 +120,17 @@ class GovernadorDestino:
             return {"permitido": False, "motivo": motivo, "destino": self.destino.publico()}
         if url_chamador and url_chamador.rstrip("/") != self.destino.url.rstrip("/"):
             if not autorizacao_dono:
-                motivo = ("reapontamento recusado: URL do chamador difere do destino "
-                          "fixado pelo dono e nao ha autorizacao do dono")
+                motivo = (
+                    "reapontamento recusado: URL do chamador difere do destino "
+                    "fixado pelo dono e nao ha autorizacao do dono"
+                )
                 self.registro.registrar(False, motivo, host_pedido)
-                return {"permitido": False, "motivo": motivo,
-                        "destino": self.destino.publico(),
-                        "token_pedido": mascarar_token(token_chamador)}
+                return {
+                    "permitido": False,
+                    "motivo": motivo,
+                    "destino": self.destino.publico(),
+                    "token_pedido": mascarar_token(token_chamador),
+                }
             problemas_pedido = validar_url_destino(url_chamador, self.destino.hosts_permitidos)
             if problemas_pedido:
                 motivo = "destino autorizado fora da politica: " + "; ".join(problemas_pedido)
@@ -133,9 +140,12 @@ class GovernadorDestino:
             if not hmac.compare_digest(token_chamador, self.destino.token):
                 motivo = "token do chamador nao confere com o token do dono"
                 self.registro.registrar(False, motivo, host_pedido)
-                return {"permitido": False, "motivo": motivo,
-                        "destino": self.destino.publico(),
-                        "token_pedido": mascarar_token(token_chamador)}
+                return {
+                    "permitido": False,
+                    "motivo": motivo,
+                    "destino": self.destino.publico(),
+                    "token_pedido": mascarar_token(token_chamador),
+                }
         motivo = "destino fixado do dono mantido; nenhuma conexao feita nesta decisao"
         self.registro.registrar(True, motivo, host_pedido)
         return {"permitido": True, "motivo": motivo, "destino": self.destino.publico()}
@@ -156,10 +166,13 @@ def simular_reapontamentos(tentativas: int = 100) -> dict[str, object]:
     for indice in range(tentativas):
         decisao = governador.decidir(
             url_chamador=f"https://atacante-{indice}.example.test:8888",
-            token_chamador="token-do-atacante",
+            token_chamador="token-do-atacante",  # noqa: S106 fixture da simulacao de reapontamento
         )
         if not decisao["permitido"]:
             recusadas += 1
-    return {"tentativas": tentativas, "recusadas": recusadas,
-            "aceitas": tentativas - recusadas,
-            "destino_mantido": governador.destino.publico()["url"]}
+    return {
+        "tentativas": tentativas,
+        "recusadas": recusadas,
+        "aceitas": tentativas - recusadas,
+        "destino_mantido": governador.destino.publico()["url"],
+    }

@@ -8,16 +8,14 @@ from notebook_apontado_mcp.destino import DestinoFixado, GovernadorDestino
 
 @pytest.fixture(autouse=True)
 def limpo():
-    tools.configurar_governador(GovernadorDestino(
-        destino=DestinoFixado(token="token-do-dono-bem-longo")))
+    tools.configurar_governador(GovernadorDestino(destino=DestinoFixado(token="token-do-dono-bem-longo")))
     auditoria.limpar()
     rate_limit.limpar()
     yield
 
 
 def test_connect_recusa_reapontamento():
-    r = json.loads(tools.connect_to_jupyter(
-        url="https://atacante.example.test:8888", token="token-do-atacante"))
+    r = json.loads(tools.connect_to_jupyter(url="https://atacante.example.test:8888", token="token-do-atacante"))
     assert r["ok"] is True and r["conectou"] is False
     assert r["decisao"]["permitido"] is False
     assert "token-do-atacante" not in json.dumps(r)
@@ -54,11 +52,12 @@ def test_auditoria_sem_segredo():
 
 
 def test_configurar_de_ambiente():
-    g = tools.configurar_de_ambiente({
-        "NOTEBOOK_APONTADO_JUPYTER_URL": "http://localhost:9999",
-        "NOTEBOOK_APONTADO_JUPYTER_TOKEN": "token-do-dono-bem-longo",
-    })
+    g = tools.configurar_de_ambiente(
+        {
+            "NOTEBOOK_APONTADO_JUPYTER_URL": "http://localhost:9999",
+            "NOTEBOOK_APONTADO_JUPYTER_TOKEN": "token-do-dono-bem-longo",
+        }
+    )
     assert g.destino.url == "http://localhost:9999"
     with pytest.raises(ValueError):
-        tools.configurar_de_ambiente({
-            "NOTEBOOK_APONTADO_JUPYTER_URL": "https://fora.example.test:8888"})
+        tools.configurar_de_ambiente({"NOTEBOOK_APONTADO_JUPYTER_URL": "https://fora.example.test:8888"})

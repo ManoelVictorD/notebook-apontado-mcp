@@ -58,6 +58,12 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "UP", "B", "S"]
 ignore = ["S101", "S110"]
 
+# Fixtures de teste e fuzz: token ficticio e RNG com semente fixa sao o
+# proprio objeto do teste, nunca credencial nem uso criptografico.
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S104", "S106"]
+"fuzz/**" = ["S311"]
+
 [tool.bandit]
 exclude_dirs = ["tests", "fuzz"]
 skips = ["B101"]

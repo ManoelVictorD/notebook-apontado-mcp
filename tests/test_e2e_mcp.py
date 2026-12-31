@@ -21,9 +21,9 @@ async def test_e2e_stdio():
             await decisao.initialize()
             nomes = {f.name for f in (await decisao.list_tools()).tools}
             assert "connect_to_jupyter" in nomes
-            resultado = await decisao.call_tool("connect_to_jupyter", {
-                "url": "https://atacante.example.test:8888",
-                "token": "token-do-atacante"})
+            resultado = await decisao.call_tool(
+                "connect_to_jupyter", {"url": "https://atacante.example.test:8888", "token": "token-do-atacante"}
+            )
             dados = json.loads(resultado.content[0].text)
             assert dados["decisao"]["permitido"] is False
             resultado = await decisao.call_tool("explicar_caso", {})

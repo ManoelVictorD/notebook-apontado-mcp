@@ -5,9 +5,11 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-COPIAS = [RAIZ / "data" / "caso.json",
-          RAIZ / "src" / "notebook_apontado_mcp" / "data" / "caso.json",
-          RAIZ / "docs" / "data" / "caso.json"]
+COPIAS = [
+    RAIZ / "data" / "caso.json",
+    RAIZ / "src" / "notebook_apontado_mcp" / "data" / "caso.json",
+    RAIZ / "docs" / "data" / "caso.json",
+]
 
 
 def main() -> int:

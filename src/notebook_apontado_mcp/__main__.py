@@ -11,7 +11,9 @@ from .server import run_http, run_stdio
 def main(argv: list[str] | None = None) -> int:
     analisador = argparse.ArgumentParser(
         prog="notebook-apontado-mcp",
-        description="Servidor MCP Streamable HTTP com teto de decisões, expiração por reapontamento e registro auditado.",
+        description=(
+            "Servidor MCP Streamable HTTP com teto de decisões, expiração por reapontamento e registro auditado."
+        ),
     )
     analisador.add_argument("--transporte", choices=["http", "stdio"], default="http")
     analisador.add_argument("--host", default="127.0.0.1", help="endereço de escuta (fora de loopback exige token)")

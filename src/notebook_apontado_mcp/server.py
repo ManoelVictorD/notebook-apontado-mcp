@@ -20,8 +20,7 @@ mcp = MCPServer(name="notebook-apontado-mcp", instructions=INSTRUCOES, version="
 
 
 @mcp.tool()
-def connect_to_jupyter(url: str | None = None, token: str | None = None,
-                       autorizacao_dono: bool = False) -> str:
+def connect_to_jupyter(url: str | None = None, token: str | None = None, autorizacao_dono: bool = False) -> str:
     """Decide a conexao sem conectar; reapontamento sem autorizacao e recusado."""
     return t.connect_to_jupyter(url=url, token=token, autorizacao_dono=autorizacao_dono)
 
@@ -77,9 +76,10 @@ def consultar_auditoria(limite: int = 20) -> str:
 def run_http(host: str = "127.0.0.1", porta: int = 8765) -> None:
     t.configurar_de_ambiente(dict(os.environ))
     origens = frozenset(o.strip() for o in os.environ.get("NOTEBOOK_APONTADO_ORIGENS", "").split(",") if o.strip())
-    hosts = frozenset(h.strip().lower() for h in os.environ.get("NOTEBOOK_APONTADO_HOSTS_HTTP", "").split(",") if h.strip())
-    servir(host, porta, token=os.environ.get("NOTEBOOK_APONTADO_TOKEN", ""),
-           origens=origens, hosts=hosts)
+    hosts = frozenset(
+        h.strip().lower() for h in os.environ.get("NOTEBOOK_APONTADO_HOSTS_HTTP", "").split(",") if h.strip()
+    )
+    servir(host, porta, token=os.environ.get("NOTEBOOK_APONTADO_TOKEN", ""), origens=origens, hosts=hosts)
 
 
 def run_stdio() -> None:
