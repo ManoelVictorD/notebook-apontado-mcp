@@ -49,7 +49,7 @@ function carregarBase() {
     return r.json();
   }).then(function (caso) {
     elemento("caso-linha").textContent = caso.cve.id + ", " + caso.cve.data_registro +
-       · base " + caso.versao + " até " + caso.validade_ate;
+      " \u00b7 base " + caso.versao + " at\u00e9 " + caso.validade_ate;
     elemento("estado-dados-texto").textContent = "Base do caso carregada: " + caso.cve.id +
       ", versão corrigida " + caso.cve.versao_corrigida + ".";
   }).catch(function () {
