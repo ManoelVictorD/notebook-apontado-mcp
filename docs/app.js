@@ -45,13 +45,13 @@ function limpar() {
 function carregarBase() {
   elemento("estado-dados-texto").textContent = "Carregando a base do caso.";
   fetch("data/caso.json").then(function (r) {
-    if (!r.ok) { throw new Error("base indisponivel"); }
+    if (!r.ok) { throw new Error("base indisponível"); }
     return r.json();
   }).then(function (caso) {
     elemento("caso-linha").textContent = caso.cve.id + ", " + caso.cve.data_registro +
-      " · base " + caso.versão + " ate " + caso.validade_ate;
+       · base " + caso.versao + " até " + caso.validade_ate;
     elemento("estado-dados-texto").textContent = "Base do caso carregada: " + caso.cve.id +
-      ", versão corrigida " + caso.cve.versão_corrigida + ".";
+      ", versão corrigida " + caso.cve.versao_corrigida + ".";
   }).catch(function () {
     elemento("estado-dados-texto").textContent =
       "Não foi possível carregar a base do caso. O simulador local segue funcionando.";
