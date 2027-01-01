@@ -1,25 +1,49 @@
-# Runbook de operação: Notebook Apontado MCP
+# Operação do Notebook Apontado MCP
 
+Servidor MCP defensivo: o destino do Jupyter nasce da configuração
+do dono e o chamador não reaponta a ferramenta para servidor dele,
+nem recebe token no registro. Operar é manter o pacote Python, a
+página de demonstração e o contrato das ferramentas expostas.
 
-## Contexto
+## Publicar pacote e demonstração
 
-Quem chama nao escolhe onde o notebook executa: antes da versao 2.2.6, connect_to_jupyter do jupyter-mcp-server aceitava URL e token do chamador sem autorizacao e reapontava a execucao para servidor do atacante. Este servidor MCP defensivo fixa o destino na configuracao do dono, recusa reapontamento, mascara token e registra a decisao sem segredo, sem conectar em servidor algum.
+A demonstração sobe pelo Pages a partir da pasta de documentos. O
+pacote é construído do `pyproject.toml` e a base do caso viaja
+dentro dele, lida do arquivo versionado. Antes de publicar, a suíte
+completa roda, incluindo o teste ponta a ponta por stdio e o
+adversarial que tenta reapontar o destino com URL e token do
+chamador.
 
-Fonte e data: CVE-2026-160650, 28/12/2026; base 2026.12.31 valida ate 30/06/2027. Recorte declarado: o produto trabalha só com o que a fonte publica; o que a fonte não publica entra como não publicado, nunca como zero inventado. Frescor com validade declarada e gate que falha ao vencer, para ninguém usar regra vencida sem perceber.
+## Saúde do servidor
 
-## Regras do produto
+Não há instância pública para monitorar: saúde é a demonstração no
+ar pelo monitoramento horário, o security.txt respondendo e o
+servidor local subindo com o destino do dono e recusando destino
+estranho. Registro de decisão sai sem segredo, com token mascarado,
+e ausência de registro em recusa é defeito, não silêncio aceitável.
 
-- Destino nasce da configuracao do dono (NOTEBOOK_APONTADO_JUPYTER_URL e token), nunca do chamador.
-- Reapontamento sem autorizacao do dono: recusado e registrado.
-- Host fora da lista do dono: recusado mesmo com autorizacao.
-- Token mascarado em toda saida; token ou credencial em URL: proibido.
-- http so em host local; fora dele, https.
-- A ferramenta decide sem conectar: nenhuma conexao real e feita.
+## Chamador que consegue reapontar
 
-## Stack e operação
+Esse é o incidente grave deste produto. O diagnóstico reproduz a
+chamada exata em teste, confere onde a validação do destino deixou
+passar e corrige na fronteira, nunca no chamador. Token que aparece
+em log ou resposta é tratado como vazado: gira-se a credencial do
+dono e o registro antigo é descartado. Nenhuma conexão real é feita
+pela ferramenta de decisão, então reapontamento bem-sucedido é falha
+de validação, não de rede.
 
-Python 3.12, SDK MCP oficial, transporte Streamable HTTP com biblioteca padrao e stdio local, demonstracao estatica em caderno pautado com etiqueta de destino. Custo zero, código aberto MIT, português do Brasil, sem coleta de dado pessoal, sem segredo em código e sem rede desnecessária. Estados de carregamento, vazio e erro são tratados na interface; entrada extrema não quebra o fluxo e erro aparece em linguagem comum.
+## Voltar uma versão
 
-## Verificação
+Rollback da demonstração republica o commit anterior. Rollback do
+pacote é voltar à versão anterior fixada por quem instala, mantendo
+a configuração do dono intacta. Se a versão nova afrouxou a recusa,
+ela sai de circulação na hora e a correção volta com o teste
+adversarial que a refuta.
 
-Testes automatizados, cobertura com piso medido, mutação dirigida quando o modelo a traz, fuzz de entradas, lint, typecheck, gate visual com console silencioso e acessibilidade, orçamento de performance e CI completo no GitHub. Detalhe executável em docs/MATRIZ-TESTES.md e vereditos em docs/ESPECIALISTAS.md.
+## Escalação
+
+Relato de reapontamento vai pelo canal privado de segurança, sem
+token e sem URL interna no texto. O mantenedor registra a chamada
+que passou, a validação corrigida e o teste que a prova; quem opera
+o notebook confere, na própria configuração, que o destino continua
+sendo o que o dono declarou.
